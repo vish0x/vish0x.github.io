@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Vish (Sunny) — IIT Aspirant &amp; Builder</title>
+<meta name="description" content="Portfolio of Vish (Sunny) — 12th grade student, IIT aspirant, and self-taught builder exploring code, math, and anime-inspired design." />
+
+<!-- Google Fonts: Space Grotesk (display), Inter (body), JetBrains Mono (data/labels) -->
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+
+<!-- Tailwind CSS via CDN -->
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        colors: {
+          carbon: {
+            DEFAULT: '#08080d',
+            soft: '#0f0f17',
+            surface: '#14141f',
+          },
+          line: '#23232f',
+          ink: '#e6e6ef',
+          dim: '#8c8ca3',
+          purple: {
+            DEFAULT: '#a855f7',
+            soft: '#c084fc',
+          },
+          cyan: {
+            DEFAULT: '#22d3ee',
+            soft: '#67e8f9',
+          },
+        },
+        fontFamily: {
+          display: ['"Space Grotesk"', 'sans-serif'],
+          body: ['Inter', 'sans-serif'],
+          mono: ['"JetBrains Mono"', 'monospace'],
+        },
+        boxShadow: {
+          glow: '0 0 40px -10px rgba(168,85,247,0.35)',
+          glowCyan: '0 0 40px -10px rgba(34,211,238,0.35)',
+        },
+      },
+    },
+  };
+</script>
+
+<style>
+  /* ---------- Base ---------- */
+  html { scrollbar-gutter: stable; }
+  body {
+    background-color: #08080d;
+    background-image:
+      radial-gradient(circle at 15% 0%, rgba(168,85,247,0.10), transparent 45%),
+      radial-gradient(circle at 85% 20%, rgba(34,211,238,0.08), transparent 40%),
+      linear-gradient(to bottom, #08080d, #0a0a12 60%, #08080d);
+  }
+
+  /* faint circuit-grid backdrop */
+  .grid-veil {
+    background-image:
+      linear-gradient(to right, rgba(255,255,255,0.035) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(255,255,255,0.035) 1px, transparent 1px);
+    background-size: 42px 42px;
+    -webkit-mask-image: radial-gradient(ellipse 60% 50% at 50% 20%, black 10%, transparent 75%);
+    mask-image: radial-gradient(ellipse 60% 50% at 50% 20%, black 10%, transparent 75%);
+  }
+
+  /* ---------- Glassmorphism ---------- */
+  .glass {
+    background: rgba(20, 20, 31, 0.55);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border: 1px solid rgba(255,255,255,0.07);
+  }
+
+  /* ---------- Signature: rotating gradient HUD frame ---------- */
+  .hud-frame { position: relative; border-radius: 1.25rem; }
+  .hud-frame::before {
+    content: "";
+    position: absolute; inset: -1px;
+    border-radius: inherit;
+    padding: 1px;
+    background: conic-gradient(from var(--angle, 0deg), #a855f7, #22d3ee, #a855f7);
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    animation: spin-frame 6s linear infinite;
+  }
+  @property --angle { syntax: '<angle>'; initial-value: 0deg; inherits: false; }
+  @keyframes spin-frame { to { --angle: 360deg; } }
+
+  /* HUD corner brackets */
+  .hud-corner { position: absolute; width: 18px; height: 18px; border-color: rgba(196,132,252,0.7); }
+
+  /* scanline sweep */
+  .scanline { position: absolute; inset: 0; overflow: hidden; border-radius: inherit; pointer-events: none; }
+  .scanline::after {
+    content: "";
+    position: absolute; left: 0; right: 0; height: 40%;
+    background: linear-gradient(to bottom, transparent, rgba(34,211,238,0.06), transparent);
+    animation: sweep 5s ease-in-out infinite;
+  }
+  @keyframes sweep { 0% { top: -40%; } 100% { top: 100%; } }
+
+  /* xp bar shimmer */
+  .xp-fill { position: relative; overflow: hidden; }
+  .xp-fill::after {
+    content: ""; position: absolute; inset: 0;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.35), transparent);
+    animation: shimmer 2.2s linear infinite;
+  }
+  @keyframes shimmer { 0% { transform: translateX(-100%); } 100% { transform: translateX(100%); } }
+
+  /* blinking cursor for typed tagline */
+  .cursor::after {
+    content: "|";
+    margin-left: 2px;
+    color: #22d3ee;
+    animation: blink 1s step-start infinite;
+  }
+  @keyframes blink { 50% { opacity: 0; } }
+
+  /* reveal-on-scroll */
+  .reveal { opacity: 0; transform: translateY(18px); transition: opacity 0.7s ease, transform 0.7s ease; }
+  .reveal.in-view { opacity: 1; transform: translateY(0); }
+
+  /* nav link underline */
+  .nav-link { position: relative; }
+  .nav-link::after {
+    content: ""; position: absolute; left: 0; bottom: -4px; width: 0; height: 1px;
+    background: linear-gradient(90deg, #a855f7, #22d3ee);
+    transition: width 0.25s ease;
+  }
+  .nav-link:hover::after, .nav-link.active::after { width: 100%; }
+
+  /* card hover lift */
+  .lift { transition: transform 0.35s ease, box-shadow 0.35s ease, border-color 0.35s ease; }
+  .lift:hover { transform: translateY(-6px); border-color: rgba(168,85,247,0.4); }
+
+  /* skill chip hover */
+  .chip { transition: border-color 0.25s ease, color 0.25s ease, background-color 0.25s ease; }
+  .chip:hover { border-color: rgba(34,211,238,0.6); color: #67e8f9; background-color: rgba(34,211,238,0.06); }
+
+  ::selection { background: rgba(168,85,247,0.35); color: #fff; }
+
+  /* focus visibility */
+  a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visible {
+    outline: 2px solid #22d3ee; outline-offset: 3px; border-radius: 4px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .hud-frame::before, .scanline::after, .xp-fill::after, .cursor::after { animation: none !important; }
+    .reveal { transition: none; }
+  }
+</style>
+</head>
+
+<body class="font-body text-ink antialiased">
+
+<!-- ================= NAV ================= -->
+<header id="top" class="fixed top-0 inset-x-0 z-50">
+  <nav class="glass mx-3 mt-3 rounded-2xl sm:mx-6 sm:mt-4">
+    <div class="mx-auto flex max-w-6xl items-center justify-between px-4 py-3 sm:px-6">
+      <a href="#top" class="font-display text-lg font-semibold tracking-tight text-ink">
+        <span class="text-purple">&lt;</span>Vish<span class="text-cyan">/&gt;</span>
+      </a>
+
+      <!-- desktop links -->
+      <ul class="hidden items-center gap-8 font-mono text-xs uppercase tracking-widest text-dim md:flex">
+        <li><a href="#about" class="nav-link hover:text-ink">about</a></li>
+        <li><a href="#skills" class="nav-link hover:text-ink">skills</a></li>
+        <li><a href="#projects" class="nav-link hover:text-ink">projects</a></li>
+        <li><a href="#passions" class="nav-link hover:text-ink">passions</a></li>
+        <li><a href="#contact" class="nav-link hover:text-ink">contact</a></li>
+      </ul>
+
+      <a href="#contact" class="hidden rounded-full border border-purple/40 px-4 py-2 font-mono text-xs uppercase tracking-widest text-purple-soft transition hover:bg-purple/10 md:inline-block">
+        Say hi ↗
+      </a>
+
+      <!-- mobile toggle -->
+      <button id="menu-btn" aria-label="Toggle menu" aria-expanded="false" aria-controls="mobile-menu" class="grid h-9 w-9 place-items-center rounded-lg border border-line text-ink md:hidden">
+        <svg id="icon-open" xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5M3.75 17.25h16.5" /></svg>
+        <svg id="icon-close" xmlns="http://www.w3.org/2000/svg" class="hidden h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" /></svg>
+      </button>
+    </div>
+
+    <!-- mobile menu -->
+    <div id="mobile-menu" class="hidden flex-col gap-1 border-t border-line px-4 pb-4 pt-2 font-mono text-sm uppercase tracking-widest text-dim md:hidden">
+      <a href="#about" class="mobile-link rounded-lg px-2 py-2.5 hover:bg-white/5 hover:text-ink">about</a>
+      <a href="#skills" class="mobile-link rounded-lg px-2 py-2.5 hover:bg-white/5 hover:text-ink">skills</a>
+      <a href="#projects" class="mobile-link rounded-lg px-2 py-2.5 hover:bg-white/5 hover:text-ink">projects</a>
+      <a href="#passions" class="mobile-link rounded-lg px-2 py-2.5 hover:bg-white/5 hover:text-ink">passions</a>
+      <a href="#contact" class="mobile-link mt-1 rounded-lg bg-purple/10 px-2 py-2.5 text-purple-soft hover:bg-purple/20">contact ↗</a>
+    </div>
+  </nav>
+</header>
+
+<!-- ================= HERO ================= -->
+<section id="home" class="relative flex min-h-screen items-center overflow-hidden px-4 pb-20 pt-32 sm:px-6 sm:pt-40">
+  <div class="grid-veil pointer-events-none absolute inset-0"></div>
+
+  <div class="mx-auto grid w-full max-w-6xl items-center gap-14 lg:grid-cols-[1.1fr_0.9fr]">
+    <!-- Left: intro -->
+    <div class="reveal">
+      <p class="font-mono text-xs uppercase tracking-[0.3em] text-cyan">~/home</p>
+
+      <h1 class="mt-5 font-display text-4xl font-semibold leading-[1.1] text-ink sm:text-5xl lg:text-6xl">
+        Compiling ambition,
+        <span class="bg-gradient-to-r from-purple to-cyan bg-clip-text text-transparent">debugging reality.</span>
+      </h1>
+
+      <p class="mt-6 max-w-xl text-base leading-relaxed text-dim sm:text-lg">
+        I'm <span class="text-ink">Vish</span> — friends call me <span class="text-ink">Sunny</span>.
+        By day I'm chasing an IIT seat through relentless problem sets; by night I'm shipping small
+        tools, sketching UI ideas, and getting way too invested in the next manga chapter drop.
+      </p>
+
+      <!-- bio badge -->
+      <div class="mt-6 inline-flex flex-wrap items-center gap-2 rounded-full border border-line bg-white/[0.03] px-4 py-2 font-mono text-xs text-dim">
+        <span class="h-1.5 w-1.5 rounded-full bg-cyan shadow-[0_0_8px_2px_rgba(34,211,238,0.6)]"></span>
+        12th Grade &nbsp;·&nbsp; IIT Aspirant &nbsp;·&nbsp; Tech &amp; Anime Enthusiast
+      </div>
+
+      <!-- CTAs -->
+      <div class="mt-9 flex flex-wrap items-center gap-4">
+        <a href="#projects" class="group inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-purple to-cyan px-6 py-3 font-mono text-sm font-medium text-carbon shadow-glow transition hover:shadow-glowCyan">
+          Explore Projects
+          <svg class="h-4 w-4 transition group-hover:translate-x-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3" /></svg>
+        </a>
+        <a href="#contact" class="inline-flex items-center gap-2 rounded-full border border-line px-6 py-3 font-mono text-sm text-ink transition hover:border-purple/50 hover:text-purple-soft">
+          Get in Touch
+        </a>
+      </div>
+
+      <!-- socials -->
+      <div class="mt-10 flex items-center gap-4">
+        <a href="https://github.com/" target="_blank" rel="noopener noreferrer" aria-label="GitHub" class="grid h-10 w-10 place-items-center rounded-full border border-line text-dim transition hover:border-purple/50 hover:text-ink">
+          <svg class="h-4.5 w-4.5" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5a12 12 0 0 0-3.79 23.39c.6.11.82-.26.82-.58v-2.02c-3.34.73-4.04-1.61-4.04-1.61-.55-1.39-1.34-1.76-1.34-1.76-1.09-.75.08-.73.08-.73 1.2.09 1.84 1.24 1.84 1.24 1.07 1.84 2.81 1.31 3.5 1 .11-.78.42-1.31.76-1.61-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.12-.3-.54-1.52.12-3.18 0 0 1.01-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.29-1.55 3.3-1.23 3.3-1.23.66 1.66.24 2.88.12 3.18.77.84 1.24 1.91 1.24 3.22 0 4.61-2.81 5.63-5.49 5.92.43.37.81 1.1.81 2.22v3.29c0 .32.22.7.83.58A12 12 0 0 0 12 .5Z"/></svg>
+        </a>
+        <a href="mailto:vish@example.com" aria-label="Email" class="grid h-10 w-10 place-items-center rounded-full border border-line text-dim transition hover:border-cyan/50 hover:text-ink">
+          <svg class="h-4.5 w-4.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 6.75c0-.83.67-1.5 1.5-1.5h16.5c.83 0 1.5.67 1.5 1.5v10.5c0 .83-.67 1.5-1.5 1.5H3.75a1.5 1.5 0 0 1-1.5-1.5V6.75Z" /><path stroke-linecap="round" stroke-linejoin="round" d="m3 7 9 6 9-6" /></svg>
+        </a>
+        <a href="https://youtube.com/" target="_blank" rel="noopener noreferrer" aria-label="YouTube" class="grid h-10 w-10 place-items-center rounded-full border border-line text-dim transition hover:border-purple/50 hover:text-ink">
+          <svg class="h-4.5 w-4.5" viewBox="0 0 24 24" fill="currentColor"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 0 0 .5 6.2 31.6 31.6 0 0 0 0 12a31.6 31.6 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 0 0 2.1-2.1A31.6 31.6 0 0 0 24 12a31.6 31.6 0 0 0-.5-5.8ZM9.6 15.6V8.4l6.3 3.6-6.3 3.6Z"/></svg>
+        </a>
+      </div>
+    </div>
+
+    <!-- Right: HUD status card (signature element) -->
+    <div class="reveal">
+      <div class="hud-frame glass relative mx-auto max-w-sm p-6 sm:p-7">
+        <div class="scanline"></div>
+
+        <!-- corner brackets -->
+        <span class="hud-corner -left-1 -top-1 border-l-2 border-t-2 rounded-tl-md"></span>
+        <span class="hud-corner -right-1 -top-1 border-r-2 border-t-2 rounded-tr-md"></span>
+        <span class="hud-corner -left-1 -bottom-1 border-l-2 border-b-2 rounded-bl-md"></span>
+        <span class="hud-corner -right-1 -bottom-1 border-r-2 border-b-2 rounded-br-md"></span>
+
+        <div class="flex items-center justify-between font-mono text-[11px] uppercase tracking-widest text-dim">
+          <span>Status_Card.exe</span>
+          <span class="flex items-center gap-1.5 text-cyan">
+            <span class="h-1.5 w-1.5 animate-pulse rounded-full bg-cyan"></span> online
+          </span>
+        </div>
+
+        <div class="mt-5 flex items-center gap-4">
+          <div class="grid h-16 w-16 shrink-0 place-items-center rounded-xl bg-gradient-to-br from-purple/30 to-cyan/20 font-display text-2xl font-semibold text-ink">
+            VS
+          </div>
+          <div>
+            <p class="font-display text-lg font-semibold text-ink">Vish "Sunny"</p>
+            <p class="font-mono text-xs text-dim">Class: <span class="text-purple-soft">Aspiring Engineer</span></p>
+          </div>
+        </div>
+
+        <dl class="mt-6 space-y-3 font-mono text-xs">
+          <div class="flex items-center justify-between">
+            <dt class="text-dim">Grade</dt>
+            <dd class="text-ink">12th &middot; PCM</dd>
+          </div>
+          <div class="flex items-center justify-between">
+            <dt class="text-dim">Target</dt>
+            <dd class="text-ink">IIT-JEE Advanced</dd>
+          </div>
+          <div class="flex items-center justify-between">
+            <dt class="text-dim">Side Quest</dt>
+            <dd class="text-ink">Faceless YouTube channel</dd>
+          </div>
+        </dl>
+
+        <div class="mt-5">
+          <div class="flex items-center justify-between font-mono text-[11px] text-dim">
+            <span>JEE prep progress</span>
+            <span class="text-cyan-soft cursor">grinding</span>
+          </div>
+          <div class="mt-2 h-2 w-full overflow-hidden rounded-full bg-white/5">
+            <div class="xp-fill h-full w-[68%] rounded-full bg-gradient-to-r from-purple to-cyan"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= ABOUT ================= -->
+<section id="about" class="relative px-4 py-24 sm:px-6 sm:py-32">
+  <div class="mx-auto max-w-6xl">
+    <div class="reveal grid gap-12 lg:grid-cols-[0.9fr_1.1fr]">
+      <div>
+        <p class="font-mono text-xs uppercase tracking-[0.3em] text-purple-soft">~/about</p>
+        <h2 class="mt-4 font-display text-3xl font-semibold text-ink sm:text-4xl">Two windows, one process.</h2>
+        <blockquote class="mt-8 border-l-2 border-purple/50 pl-5 font-display text-lg italic text-ink/90">
+          "Consistency compiles into mastery — one solved problem, one line of code,
+          one chapter at a time."
+        </blockquote>
+      </div>
+
+      <div class="space-y-5 text-base leading-relaxed text-dim">
+        <p>
+          Most of my day runs on two threads. The main one is disciplined and unglamorous —
+          Physics, Chemistry, and Math problem sets, mock tests, and the slow grind of
+          IIT-JEE preparation. It's taught me more about focus than any productivity hack ever has.
+        </p>
+        <p>
+          The background thread is where I actually get to build. I taught myself Python because
+          I wanted to automate the boring parts of studying, and that curiosity snowballed into
+          web development, editing my own videos on a phone, and obsessing over how good interfaces
+          <em class="text-ink not-italic">feel</em> to use — not just how they look.
+        </p>
+        <p>
+          Anime and manga sit right alongside all of that. They're where I go to recharge, and
+          honestly, where a lot of my design taste comes from — clean panels, deliberate pacing,
+          and a UI that never wastes your attention.
+        </p>
+        <p class="text-ink">
+          Core philosophy: <span class="text-purple-soft">stay consistent, stay curious</span> —
+          the exam is one deadline, learning is the whole run.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= SKILLS ================= -->
+<section id="skills" class="relative border-t border-line/60 bg-carbon-soft/40 px-4 py-24 sm:px-6 sm:py-32">
+  <div class="mx-auto max-w-6xl">
+    <div class="reveal">
+      <p class="font-mono text-xs uppercase tracking-[0.3em] text-cyan">~/skills</p>
+      <h2 class="mt-4 font-display text-3xl font-semibold text-ink sm:text-4xl">Tools in the toolbox.</h2>
+      <p class="mt-4 max-w-2xl text-dim">
+        Still very much a student of all of these — learning in public, mostly at 11pm between
+        study sessions.
+      </p>
+    </div>
+
+    <div class="mt-14 grid gap-6 md:grid-cols-3">
+      <!-- Languages -->
+      <div class="reveal glass lift rounded-2xl p-6">
+        <h3 class="font-display text-sm font-semibold uppercase tracking-widest text-purple-soft">Languages</h3>
+        <div class="mt-5 flex flex-wrap gap-2">
+          <span class="chip rounded-full border border-line px-3 py-1.5 font-mono text-xs text-dim">Python</span>
+          <span class="chip rounded-full border border-line px-3 py-1.5 font-mono text-xs text-dim">JavaScript</span>
+          <span class="chip rounded-full border border-line px-3 py-1.5 font-mono text-xs text-dim">HTML5</span>
+          <span class="chip rounded-full border border-line px-3 py-1.5 font-mono text-xs text-dim">CSS3</span>
+          <span class="chip rounded-full border border-line px-3 py-1.5 font-mono text-xs text-dim">C</span>
+        </div>
+      </div>
+
+      <!-- Tools -->
+      <div class="reveal glass lift rounded-2xl p-6">
+        <h3 class="font-display text-sm font-semibold uppercase tracking-widest text-cyan-soft">Tools</h3>
+        <div class="mt-5 flex flex-wrap gap-2">
+          <span class="chip rounded-full border border-line px-3 py-1.5 font-mono text-xs text-dim">Git &amp; GitHub</span>
+          <span class="chip rounded-full border border-line px-3 py-1.5 font-mono text-xs text-dim">VS Code</span>
+          <span class="chip rounded-full border border-line px-3 py-1.5 font-mono text-xs text-dim">Tailwind CSS</span>
+          <span class="chip rounded-full border border-line px-3 py-1.5 font-mono text-xs text-dim">Canva</span>
+          <span c
